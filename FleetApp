@@ -1,0 +1,60 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class FleetApp {
+
+    ArrayList<Vehicle> vehicles = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
+
+    public void run() {
+        while (true) {
+            System.out.println("1 Print");
+            System.out.println("2 Add car");
+            System.out.println("3 Add bus");
+            System.out.println("4 Insurance sum");
+            System.out.println("5 Service");
+            System.out.println("6 Exit");
+
+            int c = sc.nextInt();
+
+            if (c == 1) {
+                if (vehicles.isEmpty()) {
+                    System.out.println("No vehicles");
+                }
+                for (Vehicle v : vehicles) {
+                    System.out.println(v);
+                }
+            }
+
+            if (c == 2) {
+                vehicles.add(new Car("Car", 2020, 10000, 4));
+            }
+
+            if (c == 3) {
+                vehicles.add(new Bus("Bus", 2018, 20000, 40));
+            }
+
+            if (c == 4) {
+                double sum = 0;
+                for (Vehicle v : vehicles) {
+                    sum += v.calculateInsuranceFee();
+                }
+                System.out.println(sum);
+            }
+
+            if (c == 5) {
+                for (Vehicle v : vehicles) {
+                    v.performService();
+                }
+            }
+
+            if (c == 6) {
+                break;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        new FleetApp().run();
+    }
+}
